@@ -397,7 +397,7 @@ def main():
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
-    print("📦 小拇指视频构建流水线")
+    print("📦 AutoCut 视频构建流水线")
     print(f"   ffmpeg: {FFMPEG}")
     print(f"   目标: {len(targets)} 个视频")
 

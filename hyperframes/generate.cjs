@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 小拇指视频模板生成器
+ * 视频模板生成器
  *
  * 用法：
  *   node generate.js                    # 生成所有视频的 HTML

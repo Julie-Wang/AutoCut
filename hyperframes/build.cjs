@@ -400,7 +400,7 @@ function cleanup(concatList, concatOut, keep) {
     }
   }
 
-  console.log(`📦 小拇指视频构建流水线`);
+  console.log(`📦 AutoCut 视频构建流水线`);
   console.log(`   ffmpeg: ${FFMPEG}`);
   console.log(`   目标: ${targets.length} 个视频`);
 
