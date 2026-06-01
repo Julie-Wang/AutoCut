@@ -1,0 +1,56 @@
+{
+  "assetsRoot": "../../workspace/xiaomuzhi-video",
+  "defaults": {
+    "font": "assets/NotoSansSC-Bold.otf",
+    "bgmVolume": 1.5,
+    "fontSize": 36,
+    "logo": null,
+    "logoTiming": [0, 0],
+    "logoY": 1700,
+    "logoScaleW": 120,
+    "corrections": []
+  },
+  "videos": [
+    {
+      "id": "清洗之坑",
+      "clips": ["assets/clip1.mp4", "assets/clip2.mp4", "assets/clip3.mp4"],
+      "bgm": "assets/bgm.mp3",
+      "bgmEnvelope": [
+        { "time": [0, 10],  "volume": 0.6, "lowpass": 3000 },
+        { "time": [10, 20], "volume": 0.75 },
+        { "time": [20, 30], "volume": 0.85, "fadeOut": 2 }
+      ],
+      "logo": "assets/logo.png",
+      "logoTiming": [28, 30],
+      "logoY": 820,
+      "logoScaleW": 280,
+      "corrections": [
+        {
+          "time": [6.5, 9.5],
+          "boxY": 850,
+          "boxH": 190,
+          "text": "这根 3万公里",
+          "textY": 890,
+          "fontSize": 38
+        },
+        {
+          "time": [13, 18],
+          "boxY": 900,
+          "boxH": 110,
+          "text": "大多数人被洗错了",
+          "textY": 930,
+          "fontSize": 36
+        },
+        {
+          "time": [28, 30],
+          "boxY": 950,
+          "boxH": 90,
+          "text": "看车况说话 别被话术推着走",
+          "textY": 1120,
+          "fontSize": 30
+        }
+      ],
+      "output": "清洗之坑.mp4"
+    }
+  ]
+}

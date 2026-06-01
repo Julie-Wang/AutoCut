@@ -1,0 +1,193 @@
+# ============================================================
+#  Share Talk -> Video Builder  配置
+# ============================================================
+
+resolution:
+  width: 1920
+  height: 1080
+
+# ── 音频 ──────────────────────────────────────────────────
+# provider: edge_tts | external
+#
+# edge_tts  — 使用微软 Edge TTS（需 pip install edge-tts）
+# external  — 使用预生成的音频文件（由其他AI生成，放入 assets/audio/）
+audio:
+  provider: edge_tts
+  voice: zh-CN-XiaoxiaoNeural
+  rate: "-10%"
+
+  # external 模式配置
+  # external_dir: videos/AI视频分享/voice
+  # 音频文件命名：part_01.mp3, part_02.mp3, ...
+
+# ── 幻灯片 ────────────────────────────────────────────────
+slides:
+  chrome_path: "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  viewport:
+    width: 1280
+    height: 720
+
+# ── FFmpeg ────────────────────────────────────────────────
+ffmpeg:
+  ffmpeg: "D:/ffmpeg/bin/ffmpeg.exe"
+  ffprobe: "D:/ffmpeg/bin/ffprobe.exe"
+
+# ── 视频 ──────────────────────────────────────────────────
+video:
+  fade_duration: 0.5
+  codec: libx264
+  audio_bitrate: 192k
+
+# ── 分期 ──────────────────────────────────────────────────
+# 每期一个视频，name为输出文件名的一部分
+# 不配置则自动分为上下两期
+parts:
+  - name: 上期
+    start_page: 1
+    end_page: 7
+  - name: 下期
+    start_page: 8
+    end_page: 12
+
+# ── 源文件路径（相对于项目根目录）──────────────────────────
+speech_script: "scripts/AI视频分享_演讲稿.md"
+presentation: "scripts/AI视频制作分享_演示文稿 (2).html"
+output_dir: "hyperframes/output"
+
+# ── 片段后期合成（第一代+第二代合并）────────────────────
+# 片段来源：HyperFrames渲染 + 外部素材 混用
+# 支持：裁剪(trim)、延展(extend)、字幕修正、Logo叠加、BGM混音
+# 用法: python run.py assemble
+#
+assembly:
+  - id: 清洗之坑
+    clips:
+      - source: videos/清洗之坑/clips/clip1.mp4
+        trim: [0.5, null]         # 裁剪：去掉前0.5s
+      - source: videos/清洗之坑/clips/clip2.mp4
+      - source: videos/清洗之坑/clips/clip3.mp4
+    font: shared/font/NotoSansSC-Bold.otf
+    corrections:
+      - time: [6.5, 9.5]
+        text: "这根 3万公里"
+        y: 890
+        height: 190
+        font_size: 38
+      - time: [13, 18]
+        text: "大多数人被洗错了"
+        y: 930
+        height: 110
+        font_size: 36
+    logo:
+      source: shared/logo/logo.png
+      timing: [28, 30]
+      y: 820
+      width: 280
+    bgm: videos/清洗之坑/bgm.mp3
+    bgm_envelope:
+      - time: [0, 10]
+        volume: 0.6
+        lowpass: 3000
+      - time: [10, 20]
+        volume: 0.75
+      - time: [20, 30]
+        volume: 0.85
+        fade_out: 2
+    output: 清洗之坑.mp4
+
+  - id: 高温之危
+    clips:
+      - source: videos/高温之危/clips/1-1.mp4
+      - source: videos/高温之危/clips/1-2.mp4
+      - source: videos/高温之危/clips/1-3.mp4
+    font: shared/font/NotoSansSC-Bold.otf
+    font_size: 32
+    corrections:
+      - time: [1, 9]
+        text: "水温表到红区，你还敢开？"
+        y: 950
+        font_size: 36
+      - time: [11, 18]
+        text: "水温高别硬撑 检查5分钟能省大修钱"
+        y: 950
+        font_size: 32
+      - time: [21, 29]
+        text: "你家车水温灯亮过吗 评论区说说"
+        y: 950
+        font_size: 34
+    logo:
+      source: shared/logo/logo.png
+      timing: [27, 30]
+      y: 820
+      width: 280
+    bgm: videos/高温之危/bgm.mp3
+    bgm_envelope:
+      - time: [0, 10]
+        volume: 1.2
+        lowpass: 2000
+      - time: [10, 20]
+        volume: 1.5
+      - time: [20, 30]
+        volume: 1.8
+        fade_out: 1.5
+    output: 高温之危.mp4
+
+# ── Node线后期合成（自动生成 build-config.json）────────────
+# 字段名用 camelCase，与 hyperframes/build.cjs 兼容
+# 执行 python run.py sync 自动生成 build-config.json
+node_assembly:
+  defaults:
+    font: "assets/NotoSansSC-Bold.otf"
+    bgmVolume: 1.5
+    fontSize: 36
+    logo: null
+    logoTiming: [0, 0]
+    logoY: 1700
+    logoScaleW: 120
+    corrections: []
+  videos:
+    - id: 清洗之坑
+      clips:
+        - "assets/清洗之坑/clips/clip1.mp4"
+        - "assets/清洗之坑/clips/clip2.mp4"
+        - "assets/清洗之坑/clips/clip3.mp4"
+      bgm: "assets/清洗之坑/bgm.mp3"
+      bgmVolume: 1.5
+      logo: "assets/logo.png"
+      logoTiming: [28, 30]
+      logoY: 820
+      logoScaleW: 280
+      bgmEnvelope:
+        - { time: [0, 10],  volume: 0.6, lowpass: 3000 }
+        - { time: [10, 20], volume: 0.75 }
+        - { time: [20, 30], volume: 0.85, fadeOut: 2 }
+      corrections:
+        - { time: [6.5, 9.5],  boxY: 850, boxH: 190, text: "这根 3万公里",       textY: 890,  fontSize: 38 }
+        - { time: [13, 18],    boxY: 900, boxH: 110, text: "大多数人被洗错了",     textY: 930,  fontSize: 36 }
+        - { time: [28, 30],    boxY: 950, boxH: 90,  text: "看车况说话 别被话术推着走", textY: 1120, fontSize: 30 }
+      output: "清洗之坑.mp4"
+
+    - id: 冷媒之骗
+      clips:
+        - "assets/冷媒之骗/clips/3-1.mp4"
+        - "assets/冷媒之骗/clips/3-2.mp4"
+        - "assets/冷媒之骗/clips/3-3.mp4"
+      bgm: "assets/冷媒之骗/bgm.mp3"
+      logoText: "小拇指"
+      logoTiming: [28, 30]
+      logoBoxY: 1100
+      logoBoxH: 70
+      logoTextY: 1110
+      logoFontSize: 42
+      bgmEnvelope:
+        - { time: [0, 10],  volume: 0.6, lowpass: 3000 }
+        - { time: [10, 20], volume: 0.75 }
+        - { time: [20, 30], volume: 0.85, fadeOut: 2 }
+      corrections:
+        - { time: [0.5, 3],     text: "加氟被收500",                              textY: 360,  fontSize: 58, textOnly: true, fontColor: "yellow" }
+        - { time: [0.5, 3],     text: "成本不到50",                                textY: 430,  fontSize: 58, textOnly: true, fontColor: "yellow" }
+        - { time: [2, 9.5],     text: "加个氟被收了三五百？成本其实不到五十。",      textY: 1030, fontSize: 34, textOnly: true }
+        - { time: [10, 14.5],   text: "正常加氟一两百块，超过三百就是宰你。",        textY: 1030, fontSize: 32, textOnly: true }
+        - { time: [14.5, 18.5], text: "先查漏再加，不查漏的都是耍流氓。",            textY: 1030, fontSize: 32, textOnly: true }
+        - { time: [20, 27],     text: "你加氟被收过多少钱？评论区聊聊。",            textY: 1030, fontSize: 34, textOnly: true }
+      output: "冷媒之骗.mp4"

@@ -1,0 +1,15 @@
+{
+  "name": "xiaomuzhi-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.6.20 preview",
+    "check": "npx --yes hyperframes@0.6.20 lint && npx --yes hyperframes@0.6.20 validate && npx --yes hyperframes@0.6.20 inspect",
+    "render": "npx --yes hyperframes@0.6.20 render",
+    "publish": "npx --yes hyperframes@0.6.20 publish"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.0.3",
+    "ws": "^8.20.1"
+  }
+}

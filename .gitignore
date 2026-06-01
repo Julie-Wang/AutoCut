@@ -1,0 +1,26 @@
+# ── 构建产物 ──────────────────────────────────────
+output/
+hyperframes/output/
+hyperframes/renders/
+hyperframes/assets/
+hyperframes/build-config.json
+
+# ── 依赖 ──────────────────────────────────────────
+hyperframes/node_modules/
+
+# ── Python ────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+
+# ── 素材（大文件，不入库）──────────────────────────
+videos/
+
+# ── IDE / OS ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+.DS_Store
